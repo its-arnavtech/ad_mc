@@ -1,0 +1,14 @@
+{
+  "name": "Ad Budget Decision",
+  "dataColors": [
+    "#176B91",
+    "#008C83",
+    "#B56A00",
+    "#B43C4B",
+    "#6B5A99",
+    "#717B86"
+  ],
+  "background": "#FFFFFF",
+  "foreground": "#1D2935",
+  "tableAccent": "#176B91"
+}
