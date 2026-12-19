@@ -1,0 +1,71 @@
+-- Create these as measures in Power BI Desktop. Add them to a separate
+-- _Measures table if desired. Names on the left are the measure names.
+-- The chart/page slicers must select one scenario and one objective.
+
+Tested Allocations = DISTINCTCOUNT(pbi_candidate_explorer[allocation_id])
+
+Efficient Allocations =
+CALCULATE(
+    DISTINCTCOUNT(pbi_candidate_explorer[allocation_id]),
+    pbi_candidate_explorer[is_efficient] = TRUE()
+)
+
+Recommended Allocations =
+CALCULATE(
+    DISTINCTCOUNT(pbi_candidate_explorer[allocation_id]),
+    pbi_candidate_explorer[is_recommended] = TRUE()
+)
+
+Selected Candidate Revenue =
+IF(HASONEVALUE(pbi_candidate_explorer[cell_key]),
+   SELECTEDVALUE(pbi_candidate_explorer[mean_revenue]))
+
+Selected Candidate ROAS =
+IF(HASONEVALUE(pbi_candidate_explorer[cell_key]),
+   SELECTEDVALUE(pbi_candidate_explorer[expected_roas]))
+
+Selected Candidate Spend =
+IF(HASONEVALUE(pbi_candidate_explorer[cell_key]),
+   SUM(pbi_candidate_mix[channel_spend]))
+
+Selected Candidate Worst 5 Percent Average =
+IF(HASONEVALUE(pbi_candidate_explorer[cell_key]),
+   SELECTEDVALUE(pbi_candidate_explorer[cvar_95]))
+
+Recommendation Revenue = SELECTEDVALUE(pbi_recommendations[mean_revenue])
+
+Recommendation ROAS = SELECTEDVALUE(pbi_recommendations[expected_roas])
+
+Recommendation 5th Percentile = SELECTEDVALUE(pbi_recommendations[var_95])
+
+Recommendation Worst 5 Percent Average = SELECTEDVALUE(pbi_recommendations[cvar_95])
+
+Recommendation Revenue Change vs Normal =
+SELECTEDVALUE(pbi_recommendations[revenue_change_vs_normal])
+
+Recommended Channel Spend =
+IF(HASONEVALUE(pbi_recommendations[rec_key]),
+   SUM(pbi_recommendation_channels[channel_spend]))
+
+Recommended Channel Revenue Contribution =
+IF(HASONEVALUE(pbi_recommendations[rec_key]),
+   SUM(pbi_recommendation_channels[mean_revenue_contribution]))
+
+Recommended Channel Risk Component =
+IF(HASONEVALUE(pbi_recommendations[rec_key]),
+   SUM(pbi_recommendation_channels[std_revenue_component]))
+
+Recommendation Review Flag =
+VAR CloseRank = SELECTEDVALUE(pbi_recommendations[ordering_unresolved], FALSE())
+VAR SpendFloor = SELECTEDVALUE(pbi_recommendations[extrapolation_floor_applied], FALSE())
+RETURN SWITCH(TRUE(),
+    CloseRank && SpendFloor, "Close ranking; spend at evidence edge",
+    CloseRank, "Close ranking",
+    SpendFloor, "Spend at evidence edge",
+    "No recorded flag")
+
+Risk Axis Title =
+SELECTEDVALUE(pbi_objectives[risk_label], "Choose one risk measure")
+
+Risk Direction =
+SELECTEDVALUE(pbi_objectives[risk_direction], "Choose one risk measure")

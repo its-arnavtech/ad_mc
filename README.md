@@ -21,6 +21,7 @@ data/validation/   validation artifacts, e.g. correlation heatmap (gitignored)
 databricks/        manually-run scripts for the Databricks side
 simulation/        Monte Carlo engine, distributed sweep, frontier, Workflow code
 reporting/         live-gold Phase 6 report builder and generated HTML report
+powerbi/           Power BI gold views, import model, measures, theme and build guide
 tests/             offline deterministic regression tests
 .github/workflows/ automated compile and offline pytest checks
 ```
