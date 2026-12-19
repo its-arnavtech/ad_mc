@@ -787,7 +787,7 @@ the compact story; this is the receipts.
   because Spark returns cells in task-completion order while the frontier
   helpers break exact ties by row position.
 
-  **MLflow** — experiment `/Users/its.arnavk.here@gmail.com/ad_mc_poc`
+  **MLflow** — experiment `/Users/<workspace-user>/ad_mc_poc`
   (id `1983482982160806`), ONE run per Workflow run, created in `bronze_refresh`
   and passed forward via `dbutils.jobs.taskValues`, resumed by later tasks.
   Run `376e1a6f3ad74f1082e8b7df763bc55c`: 36 params, 51 metrics, FINISHED.
